@@ -1,0 +1,20 @@
+
+# Microsoft AutoGen
+autogen-agentchat==0.7.5
+autogen-core==0.7.5
+autogen-ext[openai]==0.7.5
+
+# Google Antigravity
+google-antigravity==0.1.24
+
+# Google Gemini integration
+google-genai==3.3.0
+
+# Environment variables
+python-dotenv==1.2.1
+
+# Streamlit interface
+streamlit==1.61.1
+pandas==3.0.1
+
+python-dotenv
