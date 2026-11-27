@@ -1,101 +1,177 @@
-# Movie Management Agent
+# 🎬 Movie Management Agent
+
+An educational AI-powered Movie Management Assistant built using **Python, Google Gemini API, Google Antigravity SDK, Microsoft AutoGen, SQLite, and Streamlit**.
+
+This project explores two different AI agent frameworks to interact with a movie database using natural-language instructions and Python tools.
 
 ## About
 
-An educational Python project that demonstrates a movie database
-assistant using Microsoft AutoGen, Google Gemini, SQLite, and Streamlit.
-The agent accepts natural-language requests and uses registered Python
-functions to perform database operations.
+The Movie Management Agent allows users to communicate with a movie database through natural-language prompts.
+
+The project implements two AI agent frameworks:
+
+1. **Google Antigravity SDK** – Uses `Agent` and `LocalAgentConfig` to configure an AI agent and register Python tools.
+2. **Microsoft AutoGen** – Uses `AssistantAgent` and `OpenAIChatCompletionClient` to build an AI agent with automatic tool execution.
+
+Both implementations use Google Gemini as the language model and share the same SQLite database and Python database functions.
+
+Streamlit provides an interactive chat interface for both implementations.
 
 ## Features
 
--   Add movie records using `insert_movie`.
--   Create halls associated with movies using `insert_hall`.
--   Associate movies and halls with a multiplex using
-    `insert_multiplex`.
--   Retrieve movies for a specified multiplex and hall using
-    `show_movies`.
--   Run the agent from a terminal or through a Streamlit chat interface.
+- Natural-language interaction with the Movie Management Assistant.
+- Google Gemini API integration.
+- Google Antigravity SDK implementation.
+- Microsoft AutoGen implementation.
+- Python function and tool calling.
+- SQLite database integration.
+- Movie, hall and multiplex management.
+- Terminal-based agent applications.
+- Streamlit chat interfaces.
+- Asynchronous execution using `asyncio`.
 
-The functions are defined in `tools.py`; database connectivity is
-handled by `connection.py`.
+## Database Operations
+
+The following Python functions are registered as agent tools:
+
+| Function | Description |
+|---|---|
+| `insert_movie()` | Inserts movie details into the database. |
+| `insert_hall()` | Creates a hall associated with a movie. |
+| `insert_multiplex()` | Associates a movie and hall with a multiplex. |
+| `show_movies()` | Retrieves movies for a specified multiplex and hall. |
+
+The functions are defined in `tools.py`, while database connectivity is managed by `connection.py`.
 
 ## Technologies
 
--   Python and `asyncio`
--   Microsoft AutoGen (`autogen-agentchat`, `autogen-ext[openai]`)
--   Google Gemini API through its OpenAI-compatible endpoint
--   SQLite
--   Streamlit
--   python-dotenv
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Google Gemini API | Large Language Model |
+| Google Antigravity SDK | AI agent framework |
+| Microsoft AutoGen | AI agent framework |
+| SQLite | Database |
+| Streamlit | Interactive user interface |
+| asyncio | Asynchronous execution |
+| python-dotenv | Environment variable management |
 
-## Setup
+## Project Structure
 
-1.  Create and activate a virtual environment:
+```text
+Movie-Management-Agent/
+│
+├── Antigravity_agent.py
+├── StreamAntiGravityagent2.py
+│
+├── autogenagent.py
+├── autoGenStremAgent.py
+│
+├── tools.py
+├── connection.py
+├── movieDb.sqlite3
+│
+├── requirements.txt
+├── .gitignore
+├── README.md
+└── .env
+```
 
-    ``` powershell
-    python -m venv .venv
-    .venv\Scripts\Activate.ps1
-    ```
+## Installation and Setup
 
-2.  Install dependencies:
+### 1. Clone the Repository
 
-    ``` powershell
-    pip install -r requirements.txt
-    ```
+```bash
+git clone https://github.com/samrat8638/Movie-Management-Agent.git
+cd Movie-Management-Agent
+```
 
-3.  Create a `.env` file in the project root:
+### 2. Create a Virtual Environment
 
-    ``` env
-    GOOGLE_API_KEY=your_gemini_api_key
-    ```
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-4.  Run the terminal version:
+### 3. Install Dependencies
 
-    ``` powershell
-    python autogenagent.py
-    ```
+```powershell
+pip install -r requirements.txt
+```
 
-5.  Run the Streamlit version:
+### 4. Configure Google Gemini API
 
-    ``` powershell
-    streamlit run autoGenStremAgent.py
-    ```
+Create a `.env` file in the project root:
 
-Update the script names in these commands if your local filenames are
-different. The Gemini model ID configured in the Python code must be
-available to your API account.
+```env
+GOOGLE_API_KEY=your_gemini_api_key
+```
+
+Keep your API key private. Never upload `.env` to GitHub.
+
+## Running the Applications
+
+### Google Antigravity SDK
+
+**Terminal application:**
+
+```powershell
+python Antigravity_agent.py
+```
+
+**Streamlit application:**
+
+```powershell
+streamlit run StreamAntiGravityagent2.py
+```
+
+### Microsoft AutoGen
+
+**Terminal application:**
+
+```powershell
+python autogenagent.py
+```
+
+**Streamlit application:**
+
+```powershell
+streamlit run autoGenStremAgent.py
+```
+
+## Example Prompts
+
+```text
+Show movies for multiplex ID 1 and hall ID 1.
+```
+
+```text
+Insert a movie named Interstellar,
+genre Sci-Fi, duration 169 minutes.
+```
 
 ## Disclaimer
 
-**This project is created strictly for educational, learning, and
-demonstration purposes. It is not intended for production use.**
-Production deployment would require further security hardening, input
-validation, authorization, database constraints, testing, logging,
-monitoring, and robust error handling.
+**This project is developed strictly for educational, learning, and demonstration purposes. It is not intended for production use.**
 
-Keep your Gemini API key private. Do not commit `.env`, credentials,
-confidential information, or database records that you do not have
-permission to publish. AI-generated tool arguments and responses may be
-inaccurate; verify database operations and results before relying on
-them. The project is provided as-is, without warranties or guarantees.
+Production deployment would require additional security controls, input validation, authentication, authorization, database constraints, testing, logging, monitoring, and robust error handling.
 
-## Publishing to GitHub
+AI-generated tool arguments and responses may be inaccurate. Verify database operations and results before relying on them.
 
-Before pushing, ensure `.env` and virtual-environment files are ignored.
-Review the SQLite database and include it only if it contains safe
-sample data suitable for public sharing.
+Keep API credentials private. Do not publish confidential information, private database records, or API keys. API usage may incur charges according to the provider's terms.
 
-``` powershell
-git init
-git add .
-git status
-git commit -m "Initial commit: Movie Management Agent"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
-```
+The project is provided as-is, without warranties or guarantees.
 
-Create an empty GitHub repository first and replace the placeholder URL.
-If `origin` is already configured, check it with `git remote -v` rather
-than adding it again.
+## Author
+
+**Samrat Dey**
+
+Python | AI Agents | Google Antigravity | Microsoft AutoGen | Gemini API | SQLite | Streamlit
+
+GitHub: [@samrat8638](https://github.com/samrat8638)
+
+Project Repository: [Movie Management Agent](https://github.com/samrat8638/Movie-Management-Agent)
+
+---
+
+Built as a hands-on learning project exploring multiple AI agent frameworks and Python tool integration.
