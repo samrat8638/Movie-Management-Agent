@@ -1,0 +1,49 @@
+-- database: ./movieDb.sqlite3
+
+SELECT *
+FROM multiplex
+WHERE multiplex_id = 8;
+
+SELECT *
+FROM movie
+WHERE movie_id = 3;
+
+SELECT
+    m.movie_id,
+    m.movie_name,
+    h.hall_id,
+    x.multiplex_id
+FROM movie m
+JOIN hall h
+    ON m.movie_id = h.movie_id
+JOIN multiplex x
+    ON m.movie_id = x.movie_id
+    AND h.hall_id = x.hall_id
+WHERE x.multiplex_id = 8
+AND h.hall_id = 3;
+
+SELECT
+    hall_id,
+    movie_id
+FROM hall
+ORDER BY hall_id;
+
+SELECT hall_id, movie_id FROM hall;
+
+UPDATE multiplex
+SET hall_id = 10
+WHERE multiplex_id = 8;
+
+SELECT
+    m.movie_id,
+    m.movie_name,
+    h.hall_id,
+    x.multiplex_id
+FROM movie m
+JOIN hall h
+    ON m.movie_id = h.movie_id
+JOIN multiplex x
+    ON m.movie_id = x.movie_id
+    AND h.hall_id = x.hall_id
+WHERE x.multiplex_id = 8
+AND h.hall_id = 10;

@@ -1,0 +1,22 @@
+-- database: ./movieDb.sqlite3
+
+CREATE table movie(
+    movie_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    movie_name TEXT NOT NULL,
+    genre TEXT NOT NULL,
+    duration TEXT NOT NULL
+);
+
+CREATE table hall(
+    hall_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    movie_id INTEGER NOT NULL,
+    FOREIGN KEY (movie_id) REFERENCES movie(movie_id)
+);
+
+CREATE table multiplex(
+    multiplex_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    movie_id INTEGER,
+    hall_id INTEGER,
+    FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
+    FOREIGN KEY (hall_id) REFERENCES hall(hall_id)
+);
